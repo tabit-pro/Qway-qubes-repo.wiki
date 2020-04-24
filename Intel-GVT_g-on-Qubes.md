@@ -1,4 +1,4 @@
-Intel GPU mediated pass-through technology allows to share GPU hardware between host and virtual machines. This experimental feature requires of modifying Qubes OS core packages. This modification can increase stability and vulnerability Qubes OS, so use with caution. This is short description how to setup feature on Qubes OS with sources from this repository.
+Intel GPU mediated pass-through technology allows to share GPU hardware between host and virtual machines. This experimental feature requires of modifying Qubes OS core packages. This modification can increase vulnerability Qubes OS, so use with caution. This is short description how to setup feature on Qubes OS with sources from this repository.
 
 ## Requirements
 Only Qubes version 4.1 is supported mostly because of Xen hypervisor. While there are no official release or pre-releases this version, it is [available](https://openqa.qubes-os.org/tests/7627/asset/iso/Qubes-4.1-20200416-x86_64.iso) from automated testing infrastructure.  
@@ -32,3 +32,21 @@ Create AppVM based on new template and make this settings:
 * disable "Include in memory balancing" option;
 * _qvm-prefs VMNAME kernelopts i915.modeset=1_;
 * _qvm-features VMNAME video-model xengt_
+
+## Known issues
+
+There is an issue with a font rendering in gtk applications due to our basic EGL implementation. Turning off hardware acceleration on gtk side is a common workaround (set env variable _GDK_RENDERING=image_).
+
+Maximize Total Graphic Memory in UEFI settings.
+
+## Screenshots
+![glmark](https://user-images.githubusercontent.com/49684805/71646212-6b0c7200-2cb2-11ea-92f0-a16b7e8c0694.png)
+![mpv](https://user-images.githubusercontent.com/49684805/71646214-6e9ff900-2cb2-11ea-879b-56e384f96fdc.png)
+
+## Based on
+
+* [glamor acceleration which enables native OpenGL support](https://patchwork.freedesktop.org/patch/143119/)
+* [GVT-g qemu implementation](https://github.com/intel/igvtg-qemu)
+* [gvt-linux project](https://github.com/intel/gvt-linux)
+* [xen.pg patches](https://github.com/xenserver/xen.pg.git)
+                                                             
