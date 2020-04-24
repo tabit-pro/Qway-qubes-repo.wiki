@@ -1,7 +1,7 @@
 Intel GPU mediated pass-through technology allows to share GPU hardware between host and virtual machines. This experimental feature requires of modifying Qubes OS core packages. This modification can increase vulnerability Qubes OS, so use with caution. This is short description how to setup feature on Qubes OS with sources from this repository.
 
 ## Requirements
-Our 'proven to work' configuration is limited to Intel KabyLake and experimental Qubes r4.1, but supported xengt platforms should also work fine.
+Our 'proven to work' configuration is limited to Intel KabyLake and experimental Qubes r4.1, but [supported xengt platforms](https://01.org/node/28748) also work fine.
 
 ## Build packages
 Clone repository and build this packages:
