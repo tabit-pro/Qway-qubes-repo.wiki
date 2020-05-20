@@ -1,4 +1,4 @@
-Intel GPU mediated pass-through technology allows to share GPU hardware between host and virtual machines. This experimental feature requires of modifying Qubes OS core packages. This modification may increase vulnerability Qubes OS, so use with caution. Here is short description how to setup feature on Qubes OS with sources from repository.
+Intel GPU mediated pass-through technology allows to share GPU hardware between host and virtual machines. This experimental feature depends on modified Qubes OS core packages. The modification may increase vulnerability of the system, so use it with caution. Here is a short description how to setup the feature on Qubes OS with sources from repository.
 
 ## Requirements
 Our 'proven to work' configuration is limited to Intel KabyLake and experimental Qubes r4.1, but [supported xengt platforms](https://01.org/node/28748) also work fine.
@@ -19,11 +19,9 @@ Add _force_drivers+="xengt"_ to _/etc/dracut.conf_ if xengt module wasn't loaded
 Don't forget to regenerate initrd image (_dracut -f_) and recreate grub menu (_grub2-mkconfig -o /boot/grub2/grub.cfg_).
 
 ## Modify domU template
-It needs to modify VM environment to use GPU. Simple way is to clone existing fedora template and customize the configuration:
-* build and install _xorg-dummy-egl_ package;
-* replace _/etc/X11/xorg-qubes.conf.template_ with _xorg-qubes-egl.conf.template_ to enable hardware accelerated dummy driver;
-* add GDK_RENDERING="image" in /etc/environment (gtk rendering issue);
-* add 'session	required pam_env.so' string to /etc/pam.d/qubes-gui-agent to enable environment variables setting.
+Clone an existing fedora template and customize its configuration:
+* build and install _xorg-dummy-egl_ or _xorg-modesetting-qbs_ package;
+* replace _/etc/X11/xorg-qubes.conf.template_ with _xorg-qubes-egl.conf.template_ or _xorg-modesetting-qbs.conf.template_ to enable hardware accelerated driver;
 
 ## Create GPU VM
 Create AppVM based on new template and make settings:
@@ -35,9 +33,7 @@ Create AppVM based on new template and make settings:
 
 
 ## Known issues
-There is an issue with a font rendering in gtk applications due to our basic EGL implementation. Turning off hardware acceleration on gtk side is a common workaround (set env variable _GDK_RENDERING=image_).
-
-Maximize Total Graphic Memory in UEFI settings.
+Set maximum value at Total Graphic Memory in UEFI settings.
 
 ## Screenshots
 ![glmark](https://user-images.githubusercontent.com/49684805/71646212-6b0c7200-2cb2-11ea-92f0-a16b7e8c0694.png)
