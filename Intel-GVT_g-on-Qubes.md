@@ -13,7 +13,7 @@ Build following packages and replace installed in Dom0:
 Add the following option to _GRUB_CMDLINE_LINUX_ in _/etc/default/grub_:
 * _i915.enable_gvt=1_ - to enable GVT-g;
 
-Sometimes it could be helpful to disable IOMMU to Intel Graphic Device (was default with Qubes 4.0): 
+Sometimes could be helpful to disable IOMMU to Intel Graphic Device (was default with Qubes 4.0): 
 * _iommu=no-igfx_ parameter to _GRUB_CMDLINE_XEN_DEFAULT_;
 
 Add _force_drivers+=" xengt "_ to _/etc/dracut.conf_ if xengt module wasn't loaded while booting gvt-enabled domU.
