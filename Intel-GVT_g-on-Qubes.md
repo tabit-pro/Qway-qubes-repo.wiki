@@ -10,11 +10,13 @@ Build following packages and replace installed in Dom0:
 * libvirt
 * xen-hvm-stubdom-linux
 
-Add the following options to _GRUB_CMDLINE_LINUX_ in _/etc/default/grub_:
+Add the following option to _GRUB_CMDLINE_LINUX_ in _/etc/default/grub_:
 * _i915.enable_gvt=1_ - to enable GVT-g;
-* _intel_iommu=igfx_off_ - to avoid domU stability issues.
 
-Add _force_drivers+="xengt"_ to _/etc/dracut.conf_ if xengt module wasn't loaded while booting gvt-enabled domU.
+Sometimes it could be helpful to disable IOMMU to Intel Graphic Device (was default with Qubes 4.0): 
+* _iommu=no-igfx_ parameter to _GRUB_CMDLINE_XEN_DEFAULT_;
+
+Add _force_drivers+=" xengt "_ to _/etc/dracut.conf_ if xengt module wasn't loaded while booting gvt-enabled domU.
 
 Don't forget to regenerate initrd image (_dracut -f_) and recreate grub menu (_grub2-mkconfig -o /boot/grub2/grub.cfg_).
 
